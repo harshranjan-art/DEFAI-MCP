@@ -20,8 +20,8 @@ router.get('/', authMiddleware, (req, res) => {
  *
  * Download the full trade history as CSV for accounting / tax tools.
  */
-router.get('/export', (req, res) => {
-  const userId = String(req.query.userId || req.userId || '');
+router.get('/export', authMiddleware, (req, res) => {
+  const userId = req.userId!;
   const limit = parseInt(req.query.limit as string) || 100000;
   const trades = engine.getTradeHistory(userId, { limit });
 
