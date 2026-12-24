@@ -23,7 +23,7 @@ router.get('/', authMiddleware, async (req, res) => {
 
     const amountOut = Number(quote.amountOut);
     // Apply the user's slippage tolerance to get the minimum acceptable output.
-    const minAmountOut = amountOut * (1 - risk.maxSlippageBps / 100);
+    const minAmountOut = amountOut * (1 - risk.maxSlippageBps / 10_000);
 
     // Router deadline: 20 minutes from now.
     const deadline = Date.now() + 20 * 60;
