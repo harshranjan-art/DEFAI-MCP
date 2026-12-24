@@ -10,6 +10,7 @@ import marketsRoutes from './routes/markets';
 import alertsRoutes from './routes/alerts';
 import arbRoutes from './routes/arb';
 import transactionsRoutes from './routes/transactions';
+import quoteRoutes from './routes/quote';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use('/api/markets', marketsRoutes);
 app.use('/api/alerts', alertsRoutes);
 app.use('/api/arb', arbRoutes);
 app.use('/api/transactions', transactionsRoutes);
+app.use('/api/quote', quoteRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {
